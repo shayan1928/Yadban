@@ -1,0 +1,38 @@
+name: Test and package Yadban
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check scripts and test behavior
+        run: |
+          find extension -type f -name '*.js' -print0 | xargs -0 -n 1 node --check
+          node --test tests/*.test.mjs
+      - name: Validate manifests and reproduce both packages from the source archive
+        run: |
+          python scripts/build.py
+          python -m zipfile -e dist/*-source.zip rebuild
+          python rebuild/Yadban/scripts/build.py --out rebuilt
+          diff dist/SHA256SUMS.txt rebuilt/SHA256SUMS.txt
+          (cd rebuilt && sha256sum --check SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: yadban-unsigned
+          path: dist/
+          if-no-files-found: error
