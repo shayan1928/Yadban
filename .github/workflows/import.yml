@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add extension docs tests scripts README.md SECURITY.md .gitignore .gitattributes
+          git add extension docs tests scripts README.md CHANGELOG.md SECURITY.md .gitignore .gitattributes
           if ! git diff --cached --quiet; then
             git commit -m 'Publish Yadban source, Persian dashboard, tests and documentation'
             git push
