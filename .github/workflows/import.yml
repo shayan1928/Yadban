@@ -1,0 +1,34 @@
+name: Import reviewed source archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Expand project sources
+        shell: python
+        run: |
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          with ZipFile('Yadban-1.0.0-source.zip') as archive:
+              for entry in archive.infolist():
+                  parts = PurePosixPath(entry.filename).parts
+                  if not parts or parts[0] != 'Yadban' or '..' in parts:
+                      raise ValueError('Unexpected archive path')
+                  if entry.is_dir() or len(parts) < 2 or parts[1] == '.github':
+                      continue
+                  target = Path(*parts[1:])
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(archive.read(entry))
+      - name: Commit source tree
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add extension docs tests scripts README.md SECURITY.md .gitignore .gitattributes
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish Yadban source, Persian dashboard, tests and documentation'
+            git push
+          fi
