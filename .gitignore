@@ -1,0 +1,17 @@
+/dist/
+/web-ext-artifacts/
+/node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.zip
+*.xpi
+*.crx
+*.pem
+*.key
+/SHA256SUMS.txt
+/playwright-report/
+/test-results/

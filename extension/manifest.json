@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "Yadban • یادبان",
+  "version": "1.0.0",
+  "description": "زمان استفاده از وب‌سایت‌ها، دانلودها و فایل‌های انتخاب‌شده برای بارگذاری را با اجازهٔ خودتان روی همین دستگاه مرور کنید.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "یادبان",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "options_page": "dashboard.html",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "alarms", "tabs", "idle", "scripting"],
+  "optional_permissions": ["downloads"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}
